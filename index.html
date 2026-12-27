@@ -60,27 +60,61 @@ h1{font-size:8.3vw;letter-spacing:.15em;text-indent:.15em}p{letter-spacing:.28em
 }
 @media(max-height:560px){header{top:8px}.icon{width:34px;height:34px}nav{bottom:3px}section{top:54%}h1{font-size:8vh}p{margin:1vh 0 2vh;font-size:11px}#start{height:35px;font-size:12px}aside{top:55px}}
 @media(max-height:350px){p{display:none}#start{margin-top:6px}}
+
+/* Engraved orbital lettering */
+h1{position:relative;width:min(68vw,91vh);margin:auto;line-height:0;text-indent:0;isolation:isolate}
+h1 svg{width:100%;height:auto;stroke:none;overflow:visible;filter:brightness(var(--pulse,1)) drop-shadow(0 0 12px #ffb26844)}
+h1 path{animation:engrave 1.25s cubic-bezier(.2,.8,.15,1) both;animation-delay:calc(var(--i)*47ms);transform-origin:center;transform-box:fill-box}
+@keyframes engrave{0%{opacity:0;transform:translate(var(--dx),-36px) scale(.3,1.4)}60%{opacity:1}100%{transform:none}}
+h1:before,h1:after{content:"";position:absolute;pointer-events:none;mix-blend-mode:screen}
+h1:before{width:121%;height:1px;left:-10.5%;top:50%;background:linear-gradient(90deg,transparent,#ffb96499,transparent 46%,#ffe4b399,transparent);box-shadow:0 0 14px #e58b4255}
+h1:after{width:24%;height:90%;left:0;top:5%;background:radial-gradient(ellipse 50% 3%,#fff,#ffdd9688 30%,transparent),radial-gradient(ellipse 3% 36%,#fff,transparent),radial-gradient(ellipse 17% 36%,#ffbf6744,transparent);animation:glint 5s linear infinite}
+@keyframes glint{0%,5%{opacity:0;transform:translateX(-50%)}10%,33%{opacity:1}39%,100%{opacity:0;transform:translateX(360%)}}
+p{display:flex;align-items:center;justify-content:center;gap:16px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:clamp(14px,2vh,20px);margin:2vh 0 3.3vh;letter-spacing:.44em;text-shadow:0 0 12px #ffbb68aa}
+p:before,p:after{content:'';height:1px;width:clamp(25px,5vw,88px);background:linear-gradient(90deg,transparent,#ffce92)}
+p:after{transform:rotate(180deg)}
+section{top:60%;perspective:750px}
+#sound{width:auto;padding:0 14px;display:flex;align-items:center;gap:9px;border-radius:40px;font-size:12px;letter-spacing:2px}
+#sound[aria-pressed=true]{box-shadow:0 0 16px #ffbf7340;filter:brightness(var(--pulse,1))}
+@media(max-width:420px){#sound{padding:0 9px;gap:4px;letter-spacing:0}}
+@media(max-width:360px){#sound span{display:none}#sound{width:35px;padding:0;justify-content:center}}
+.running section{visibility:visible;transform:none;opacity:1}
+.running section #start,.running section p{visibility:hidden;pointer-events:none}
+.running section h1{visibility:hidden}
+.running section.takeoff h1{visibility:visible;animation:absorb .95s cubic-bezier(.55,0,.8,.4) forwards}
+@keyframes absorb{0%{transform:translateY(0)}45%{filter:brightness(3);transform:translateY(-4vh) scale(1.12,.7)}100%{transform:translateY(-14vh) scale(.04,0);opacity:0}}
+#chapter{position:fixed;top:69%;width:100%;pointer-events:none;text-align:center;opacity:0;color:#ffe8c9;text-shadow:0 2px 14px #000,0 0 26px #ff953b8c;background:radial-gradient(ellipse closest-side,#0906118a,transparent);padding:6px 0}
+#chapter strong{display:block;font:400 clamp(22px,4.5vh,58px)/1.55 "Noto Serif TC",PMingLiU,serif;letter-spacing:.66em;text-indent:.66em}
+#chapter span{font:12px Consolas,monospace;letter-spacing:.36em;text-indent:.36em;display:block}
+#chapter.cue{animation:cue 3.8s ease-out both}
+#chapter b{font-weight:inherit;display:inline-block;animation:resolve 1.1s backwards}
+@keyframes cue{0%{opacity:0;transform:translateY(14px) scale(.95)}20%,66%{opacity:1}100%{opacity:0;transform:translateY(-7px) scale(1.1)}}
+@keyframes resolve{from{transform:rotateY(85deg) translateY(9px);filter:blur(6px);opacity:0}to{opacity:1}}
+@media(max-width:650px){h1{width:89vw}section{top:58%}p{letter-spacing:.26em;gap:9px;margin:2.7vh 0 4vh}}
+@media(max-height:560px){h1{width:min(72vw,83vh)}section{top:54%}p{font-size:12px;margin:1vh 0 2vh}#chapter{top:65%}}
+@media(max-height:350px){p{display:none}}
+@media(prefers-reduced-motion:reduce){h1 path,h1:after,#chapter b{animation:none}.running section.takeoff h1{display:none}}
 </style>
 </head>
 <body>
 <canvas aria-label="互動黑洞，點擊引爆，拖曳旋轉"></canvas><div id="veil"></div>
 <header>
 <div class="brand"><svg viewBox="0 0 48 40"><circle cx="24" cy="20" r="13"/><ellipse cx="24" cy="20" rx="24" ry="5.6" transform="rotate(-31 24 20)"/><circle cx="39" cy="7" r="2.4" fill="currentColor" stroke="none"/></svg>KU LAB</div>
-<button class="icon" id="sound" title="音效" aria-label="音效" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path class="mute" d="M2 2l20 20" stroke-width="2.3"/></svg></button>
+<button class="icon" id="sound" title="音樂與音效" aria-label="音樂與音效" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/><path class="mute" d="M2 2l20 20" stroke-width="2.3"/></svg><span>音樂</span></button>
 <button class="icon" id="pause" title="暫停或繼續 (Space)" aria-label="暫停" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="bars" stroke-width="3" d="M8 5v14m8-14v14"/><path class="play" d="M6 4l13 8-13 8z"/></svg></button>
 <button class="icon" id="full" title="全螢幕 (F)" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 <button class="icon" id="help" title="操作指南" aria-label="操作指南"><svg viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8Q12 13 12 15m0 4v.6" stroke-width="2"/></svg></button>
 </header>
-<section><h1>SINGULARITY</h1><p>一切，始於一次觸碰。</p><button id="start">引爆宇宙<svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button></section>
+<section><h1 aria-label="SINGULARITY"><svg viewBox="-3 -6 1040 90" aria-hidden="true"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff9e6"/><stop offset=".28" stop-color="#ffe8c3"/><stop offset=".47" stop-color="#cc935c"/><stop offset=".5" stop-color="#fff8ea"/><stop offset=".74" stop-color="#fff1d8"/><stop offset="1" stop-color="#bc8858"/></linearGradient><linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-120" x2="60" y1="0" y2="50"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-200 0;1200 0;1200 0" keyTimes="0;.42;1" dur="5s" repeatCount="indefinite"/></linearGradient><g id="wordmark"><g transform="translate(0 0)"><path style="--i:0;--dx:35px" d="M76 0H19Q0 0 0 18V23Q0 42 20 42H56Q67 42 67 53V59Q67 70 56 70H8L0 78H57Q76 78 76 59V53Q76 34 57 34H20Q9 34 9 23V19Q9 8 20 8H68Z"/></g><g transform="translate(105 0)"><path style="--i:1;--dx:28px" d="M0 0H10V78H0Z"/></g><g transform="translate(144 0)"><path style="--i:2;--dx:21px" d="M0 78V0H9L68 65V0H77V78H68L9 13V78Z"/></g><g transform="translate(250 0)"><path style="--i:3;--dx:14px" d="M80 0H29Q0 0 0 30V48Q0 78 29 78H80V35H45L37 43H71V70H30Q9 70 9 48V30Q9 8 30 8H72Z"/></g><g transform="translate(359 0)"><path style="--i:4;--dx:7px" d="M0 0H9V48Q9 70 30 70H48Q69 70 69 48V0H78V48Q78 78 48 78H30Q0 78 0 48Z"/></g><g transform="translate(466 0)"><path style="--i:5;--dx:0px" d="M0 0H9V70H71L63 78H0Z"/></g><g transform="translate(566 0)"><path style="--i:6;--dx:-7px" d="M0 78L42 0H48L90 78H79L45 14L11 78ZM45 43L51 55L45 67L39 55Z"/></g><g transform="translate(685 0)"><path style="--i:7;--dx:-14px" d="M0 78V0H55Q77 0 77 22V25Q77 45 57 47L82 78H70L39 39H55Q68 39 68 25V22Q68 8 55 8H9V78Z"/></g><g transform="translate(796 0)"><path style="--i:8;--dx:-21px" d="M0 0H10V78H0Z"/></g><g transform="translate(835 0)"><path style="--i:9;--dx:-28px" d="M0 0H84L76 8H45V78H36V8H0Z"/></g><g transform="translate(948 0)"><path style="--i:10;--dx:-35px" d="M0 0H12L43 36L74 0H86L48 45V78H38V45Z"/></g></g></defs><use href="#wordmark" fill="url(#metal)" stroke="#ffdfb2" stroke-width=".65"/><use href="#wordmark" fill="url(#shine)"/></svg></h1><p>一切，始於一次觸碰。</p><button id="start" title="開始互動與配樂">引爆宇宙<svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button></section>
 <nav aria-label="宇宙章節">
 <button class="active"><b>01</b>奇點</button><i></i>
 <button><b>02</b>爆發</button><i></i>
 <button><b>03</b>黑洞</button><i></i>
 <button><b>04</b>白洞</button>
 </nav>
-<aside hidden></aside><div id="notice" role="status"></div>
+<div id="chapter" aria-hidden="true"></div><aside hidden></aside><div id="notice" role="status"></div>
 <dialog><button class="icon" id="closeHelp" aria-label="關閉">✕</button><h2>探索宇宙</h2>
-<dl><dt>點擊／連點</dt><dd>衝擊波／超新星</dd><dt>長按後放開</dt><dd>蓄力引爆</dd><dt>拖曳</dt><dd>旋轉視角</dd><dt>滾輪／雙指</dt><dd>縮放</dd><dt>空白鍵／F／R</dt><dd>暫停／全螢幕／重置</dd><dt>F2</dt><dd>即時效能</dd><dt>KU／1151227</dt><dd>隱藏場景</dd></dl>
+<dl><dt>音樂與音效</dt><dd>引爆時播放，可靜音</dd><dt>點擊／連點</dt><dd>衝擊波／超新星</dd><dt>長按後放開</dt><dd>蓄力引爆</dd><dt>拖曳</dt><dd>旋轉視角</dd><dt>滾輪／雙指</dt><dd>縮放</dd><dt>空白鍵／F／R</dt><dd>暫停／全螢幕／重置</dd><dt>F2</dt><dd>即時效能</dd><dt>KU／1151227</dt><dd>隱藏場景</dd></dl>
 <footer><button id="ku">星塵 KU</button><button id="secret">1151227</button><button id="stats">效能</button></footer>
 </dialog>
 <script>
@@ -104,7 +138,7 @@ function view(){
  let age=clock-epoch, intro=stage===0, boom=stage===1, idle=Math.max(0,clock-lastAction-9);
  let fly=boom?Math.exp(-1.4*age):0;
  let scale=intro?Math.min(H*(H<=560?.12:.147),W*.204):Math.min(H*.185,W*.23);
- U=scale*(intro&&!reduced?1-.96*Math.exp(-clock*6):1)*zoom*(1+.04*Math.sin(clock*.48))*(1+Math.min(idle*.01,.13)*Math.sin(idle*.3))*(1-.92*fly);
+ U=scale*(1+.022*low)*(intro&&!reduced?1-.96*Math.exp(-clock*6):1)*zoom*(1+.04*Math.sin(clock*.48))*(1+Math.min(idle*.01,.13)*Math.sin(idle*.3))*(1-.92*fly);
  X=W*.5+fly*7*Math.sin(clock*79);Y=H*(intro?(H<=560?.305:.362):.5-.138*fly)+fly*5*Math.cos(clock*59);
  let angle=roll+.055*Math.sin(idle*.23)+Math.sin(clock*.15)*.025;
  let tilt=clamp(pitch+.042*Math.sin(idle*.31),.035,.91);
@@ -115,7 +149,7 @@ function view(){
 const common=`#version 300 es
 precision highp float;
 uniform vec2 res,origin,mouse,hit;
-uniform float unit,t,rot,tilt,age,wave,power,charge,white,alt,ku,blast,dpr,density;
+uniform float unit,t,rot,tilt,age,wave,power,charge,white,alt,ku,blast,dpr,density,bass,treble;
 uniform sampler2D tex;
 mat2 spin(float x){return mat2(cos(x),sin(x),-sin(x),cos(x));}
 float sat(float x){return clamp(x,0.,1.);}
@@ -203,7 +237,9 @@ void main(){
   float streak=pow(noise(vec2(85.*a,2.*r-12.*age)),7.)*glow(r,8.);
   c+=vec3(.55,.76,1.)*streak*sqrt(blast)*4.;
  }
- c=(1.-exp(-c))*(1.-ku*.88);
+ c+=fire(bass*.56*glow(rim,.14)+treble*.38*glow(arc,.21)*strands);
+c*=1.+bass*.13+treble*.12;
+c=(1.-exp(-c))*(1.-ku*.88);
  c+=.013*(noise(gl_FragCoord.xy)-.5);
  color=vec4(c,1.);
 }`;
@@ -252,7 +288,7 @@ void main(){
    l=mix(l,2.2,ku);col=mix(col,vec3(1.,.9,.71),ku);size+=ku*2.;
  }else l*=1.-.76*ku;
  gl_Position=vec4((origin+p*unit)/res*2.-1.,0.,1.);
- gl_PointSize=max(1.,size*dpr);
+ gl_PointSize=max(1.,size*dpr*(1.+treble*.5+bass*.14));
  tint=vec4(col,l*density);
 }`;
 const sparkle=`#version 300 es
@@ -311,7 +347,7 @@ function initGL(g){
  let targets=new Float32Array(600000);targets.set(textPoints);buffer(1,targets,2);
  return v=>{
   let data={res:[canvas.width,canvas.height],origin:[X*ratio,(H-Y)*ratio],unit:U*ratio,t:clock,rot:v.angle,tilt:v.tilt,age:v.age,
-    wave:v.wave,hit:[hitX,hitY],mouse:[mouseX,mouseY],charge,power,white:v.white,alt:+secret,ku:v.ku,blast:v.fly,dpr:ratio,density:[1.65,1.12,.63,.36][level]};
+    wave:v.wave,hit:[hitX,hitY],mouse:[mouseX,mouseY],charge,power,white:v.white,alt:+secret,ku:v.ku,blast:v.fly,dpr:ratio,bass:low,treble:high,density:[1.65,1.12,.63,.36][level]};
   g.viewport(0,0,canvas.width,canvas.height);g.bindVertexArray(null);g.disable(g.BLEND);disc(data);g.drawArrays(g.TRIANGLES,0,3);
   g.bindVertexArray(vao);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);dust(data);g.drawArrays(g.POINTS,0,n);
  };
@@ -361,6 +397,35 @@ try{renderer=gl?initGL(gl):fallback()}catch(err){console.error(err);renderer=fal
 resize();addEventListener('resize',resize);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();renderer=fallback()});
 let audio,muted=true,timer,combo=[],keys='';
+let analyser,bins,low=0,high=0;
+function audioBus(){
+ if(!analyser){
+  analyser=audio.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.58;
+  bins=new Uint8Array(analyser.frequencyBinCount);
+  analyser.connect(audio.destination);
+ }
+ return analyser;
+}
+function analyse(){
+ let bass=0,top=0;
+ if(analyser&&!muted&&!paused){
+  analyser.getByteFrequencyData(bins);
+  bass=clamp(((bins[1]+bins[2]+bins[3])/3-95)/148);
+  for(let i=9;i<72;i++)top+=bins[i];
+  top=clamp(top/5400);
+ }
+ low+=(bass-low)*(bass>low?.52:.11);
+ high+=(top-high)*.22;
+ if(analyser){
+  let d='';
+  for(let j=0;j<5;j++){
+   let a=muted||paused?[2,6,9,5,2][j]:Math.max(1,Math.min(10,bins[[1,5,9,14,22][j]]/22));
+   d+='M'+(3+4.5*j)+' '+(12-a)+'v'+(a*2);
+  }
+  $('#sound path').setAttribute('d',d);
+  document.documentElement.style.setProperty('--pulse',(1+low*.28+high*.35).toFixed(3));
+ }
+}
 function tell(s){
  clearTimeout(timer);$('#notice').textContent=s;$('#notice').style.opacity=1;
  timer=setTimeout(()=>$('#notice').style.opacity=0,2400);
@@ -370,16 +435,122 @@ function pulse(strength=1){
  if(muted||!audio)return;
  let now=audio.currentTime,o=audio.createOscillator(),gain=audio.createGain();
  o.frequency.setValueAtTime(130+strength*60,now);o.frequency.exponentialRampToValueAtTime(28,now+.68);
- gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.18*strength,now+.024);
+ gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.11*strength,now+.024);
  gain.gain.exponentialRampToValueAtTime(.0001,now+1.42);
- o.connect(gain).connect(audio.destination);o.start();o.stop(now+1.5);
+ o.connect(gain).connect(master);o.start();o.stop(now+1.5);
 }
-$('#sound').onclick=async()=>{
- try{audio??=new AudioContext();muted=!muted;if(muted)await audio.suspend();else await audio.resume();
- press('#sound',!muted);pulse(.5);tell(muted?'音效已關閉':'音效已開啟')}
- catch{muted=true;tell('瀏覽器無法播放音效')}
-};
-function pause(on){paused=on;press('#pause',on);$('#pause').setAttribute('aria-label',on?'繼續':'暫停');prev=performance.now()}
+// "Helios": a scene-driven 16-bar score. Schedule on the audio clock.
+let silentChoice=false, master,echo,room,noiseBuffer,beatTimer,nextStep=0,step=0;
+const tick=60/96/4, hz=m=>440*2**((m-69)/12);
+const dark=[
+ [38,45,53,60,64],[34,41,50,57,60],[41,48,55,57,64],[36,43,52,55,62],
+ [38,45,52,53,60],[33,40,48,55,59],[34,41,53,57,62],[36,43,50,55,64]
+];
+const light=[
+ [41,48,57,60,67],[40,48,55,59,64],[38,45,53,60,65],[34,41,53,57,64],
+ [43,50,58,62,69],[41,48,55,60,64],[36,43,52,59,62],[36,43,53,57,62]
+];
+function buildMix(){
+ const comp=audio.createDynamicsCompressor();
+ comp.threshold.value=-15;comp.ratio.value=5;comp.knee.value=14;comp.attack.value=.006;comp.release.value=.22;
+ master=audio.createGain();master.gain.value=.64;master.connect(comp).connect(audioBus());
+ echo=audio.createDelay(1);echo.delayTime.value=tick*3;
+ let feedback=audio.createGain();feedback.gain.value=.32;
+ let filter=audio.createBiquadFilter();filter.frequency.value=2300;
+ echo.connect(filter).connect(feedback);feedback.connect(echo);feedback.connect(master);
+ room=audio.createConvolver();
+ let ir=audio.createBuffer(2,Math.round(audio.sampleRate*2.8),audio.sampleRate);
+ for(let c=0;c<2;c++){
+  let data=ir.getChannelData(c);
+  for(let j=0;j<data.length;j++)data[j]=(rand()*2-1)*(1-j/data.length)**3;
+ }
+ room.buffer=ir;let wet=audio.createGain();wet.gain.value=.28;room.connect(wet).connect(master);
+ noiseBuffer=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);
+ let d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rand()*2-1;
+ nextStep=audio.currentTime+.05;
+ beatTimer=setInterval(schedule,42);
+}
+function voice(at,note,duration,volume,type='sine',pan=0,attack=.012,trail=false,cents=0){
+ const o=audio.createOscillator(),env=audio.createGain(),stereo=audio.createStereoPanner();
+ o.type=type;o.frequency.value=hz(note);o.detune.value=cents;stereo.pan.value=pan;
+ env.gain.setValueAtTime(0,at);env.gain.linearRampToValueAtTime(volume,at+attack);
+ env.gain.exponentialRampToValueAtTime(.00005,at+duration);
+ o.connect(env).connect(stereo).connect(master);
+ if(trail)stereo.connect(echo);
+ if(duration>.42)stereo.connect(room);
+ o.start(at);o.stop(at+duration+.02);
+}
+function glass(at,note,amp,pan){
+ voice(at,note,1.8,amp,'sine',pan,.009,true);
+ voice(at,note+12,.68,amp*.26,'triangle',pan,.018,false,4);
+ voice(at,note+19,.34,amp*.09,'sine',-pan,.01,false,-7);
+}
+function drum(at,amp){
+ let o=audio.createOscillator(),g=audio.createGain();
+ o.frequency.setValueAtTime(122,at);o.frequency.exponentialRampToValueAtTime(41,at+.11);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(amp,at+.006);g.gain.exponentialRampToValueAtTime(.0001,at+.48);
+ o.connect(g).connect(master);o.start(at);o.stop(at+.5);
+}
+function air(at,amp,span,cut){
+ let src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+ src.buffer=noiseBuffer;f.type='bandpass';f.frequency.value=cut;f.Q.value=1.4;
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(amp,at+.007);g.gain.exponentialRampToValueAtTime(.00001,at+span);
+ src.connect(f).connect(g).connect(master);g.connect(room);src.start(at);src.stop(at+span);
+}
+function score(at,s){
+ let bar=Math.floor(s/16),i=s%16,day=stage===3,quiet=!stage,open=day||secret;
+ let harmony=(day?light:dark)[bar%8],root=harmony[0],amp=quiet?.68:1;
+ if(i===0){
+  harmony.slice(1).forEach((note,j)=>{
+   voice(at+j*.041,note,4.7,.068*amp,'triangle',-.6+j*.39,.65,false,-4);
+   voice(at+j*.041,note,4.3,.052*amp,'sine',.6-j*.39,.52,false,5);
+  });
+  voice(at,root,3.4,.25*amp,'sine',0,.11);
+ }
+ if(!quiet){
+  if(i===0||i===8||(!day&&i===11&&bar%2===1))drum(at,i===0?.41:.28);
+  if(i===6||i===10||i===14)voice(at,root+(i===14?12:0),.48,.135,'triangle',0,.028);
+  if(i%4===2)air(at,.045,.14,7200);
+  if(i===12)air(at,.076,.43,1900);
+ }
+ let pattern=open?[3,1,4,2,3,4,2,1]:[1,3,2,4,1,2,4,3];
+ if(i%2===0&&(!quiet||i%4===0)){
+  let j=i/2,note=harmony[pattern[(j+(bar%2)*3)%8]]+12;
+  glass(at,note,(i%4?.044:.069)*amp,Math.sin(s*1.33)*.67);
+ }
+ if((open||bar>=8)&&[3,7,13].includes(i)){
+  let note=harmony[i===3?4:i===7?3:2]+(secret?24:12);
+  glass(at,note,.043,Math.cos(s)*.73);
+ }
+ if([0,6,10].includes(i)&&bar%4!==3&&!quiet){
+  const melody=[[4,3,2],[2,4,3],[3,2,4]][bar%4];
+  let note=harmony[melody[[0,6,10].indexOf(i)]]+12;
+  voice(at,note,2.6,.065,'sine',-.07,.175,true);
+ }
+}
+function schedule(){
+ if(muted||paused||audio.state!=='running')return;
+ if(nextStep<audio.currentTime)nextStep=audio.currentTime+.025;
+ while(nextStep<audio.currentTime+.19){
+  score(nextStep,step);step=(step+1)%256;nextStep+=tick;
+ }
+}
+function music(on,announce=true){
+ try{
+  if(on&&!audio){audio=new AudioContext();buildMix()}
+  muted=!on;
+  if(audio){
+   const state=on&&!paused?audio.resume():audio.suspend();
+   state.then(()=>{if(!muted)schedule()}).catch(()=>tell('請再點一次音樂鍵'));
+  }
+  press('#sound',on);$('#sound span').textContent=on?'靜音':'音樂';
+  if(announce)tell(on?(paused?'音樂已啟用，繼續後播放':'音樂已開啟'):'音樂已關閉');
+ }catch{muted=true;press('#sound',false);tell('此瀏覽器無法播放音樂')}
+}
+$('#sound').onclick=()=>{silentChoice=!muted;music(muted)};
+function pause(on){paused=on;
+ if(audio&&!muted){if(on)audio.suspend();else audio.resume().then(schedule)}
+ press('#pause',on);$('#pause').setAttribute('aria-label',on?'繼續':'暫停');prev=performance.now()}
 pause(paused);
 $('#pause').onclick=()=>{pause(!paused);tell(paused?'時間暫停':'時間流動')};
 $('#full').onclick=async()=>{
@@ -389,7 +560,21 @@ $('#full').onclick=async()=>{
 $('#help').onclick=()=>modal.showModal();
 $('#closeHelp').onclick=()=>modal.close();
 modal.onclick=e=>{let r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
+function cue(title,subtitle,blue=false){
+ let el=$('#chapter');
+ el.classList.remove('cue');
+ el.style.color=blue?'#d9faff':'#ffe8c9';
+ el.innerHTML='<strong>'+[...title].map((ch,i)=>'<b style="animation-delay:'+i*.085+'s">'+ch+'</b>').join('')+'</strong><span>'+subtitle+'</span>';
+ void el.offsetWidth;el.classList.add('cue');
+}
 function scene(i,automatic=false){
+ clearTimeout(timer);$('#notice').style.opacity=0;
+ const intro=stage===0;
+ $('section').classList.toggle('takeoff',intro&&i===1);
+ $('#chapter').classList.remove('cue');
+ if(i===1)cue('星海初燃','02  /  IGNITION');
+ if(i===2)cue('光之彼岸','03  /  EVENT HORIZON');
+ if(i===3)cue('萬象重生','04  /  WHITE HOLE',true);
  stage=i;epoch=clock;swallowed=0;countAt=clock;lastAction=clock;
  document.body.classList.toggle('running',i!==0);
  chapters.forEach((el,j)=>{el.classList.toggle('active',j===i);el.setAttribute('aria-current',j===i?'step':'false')});
@@ -397,20 +582,28 @@ function scene(i,automatic=false){
  if(!automatic){
   secret=false;kuTime=hitTime=-100;charge=0;held=null;combo=[];pause(i===0&&reduced);
   if(i<2){roll=.19;pitch=.175;zoom=aimZoom=1;mouseX=mouseY=-5}
-  if(i===1){pulse(1.7);hitX=hitY=0;hitTime=clock;power=1.8}
+  if(i===1){
+   if(muted&&!silentChoice)music(true,false);
+   if(!muted){
+    let at=audio.currentTime+.025;
+    step=0;nextStep=at+.06;
+    air(at,.22,.96,950);
+    [50,57,64,65,72,81].forEach((m,j)=>glass(at+j*.082,m,.085,(j-2.5)*.28));
+   }
+   pulse(1.7);hitX=hitY=0;hitTime=clock;power=1.8}
   else if(i) pulse(.8);
  }
  if(i===2&&automatic)tell('拖曳旋轉 · 長按蓄力 · 滾輪或雙指縮放');
- if(i===3)tell('白洞  /  WHITE HOLE');
+ 
 }
 chapters.forEach((el,i)=>el.onclick=()=>scene(i));
 $('#start').onclick=()=>scene(1);
 function easter(type){
  modal.close();
  if(type==='stats'){$('aside').hidden=!$('aside').hidden;return}
- scene(2);
- if(type==='ku'){kuTime=clock;tell('KU  /  星塵聚合')}
- else {secret=true;roll=-.52;pitch=.49;aimZoom=.83;tell('1151227  /  紫晶星域')}
+ scene(2);zoom=aimZoom=1;
+ if(type==='ku'){kuTime=clock;cue('星塵聚合','KU  /  CONSTELLATION')}
+ else {secret=true;roll=-.52;pitch=.49;aimZoom=.83;cue('紫晶星域','1151227  /  AMETHYST',true)}
 }
 for(let id of ['ku','secret','stats'])$('#'+id).onclick=()=>easter(id);
 addEventListener('keydown',e=>{
@@ -452,9 +645,13 @@ function release(e){
  let duration=(performance.now()-hold.at)/1000;
  track(e);hitX=mouseX;hitY=mouseY;hitTime=clock;power=.65+clamp(duration/1.6)*2.4;
  combo=combo.filter(x=>clock-x<1.55);combo.push(clock);
- if(duration>=2){scene(1);tell('引力坍縮');return}
- if(combo.length>=4){scene(1);tell('超新星爆發');return}
+ if(duration>=2){scene(1);cue('引力坍縮','COLLAPSE');return}
+ if(combo.length>=4){scene(1);cue('超新星','SUPERNOVA');return}
  pulse(Math.min(power,1.5));
+ if(!muted){
+  let note=[57,60,62,64,67,69,72,76][Math.min(7,Math.floor(clamp(1-e.clientY/H)*8))];
+  glass(audio.currentTime+.01,note,.15,e.clientX/W*1.6-.8);
+ }
 }
 for(let type of ['pointerup','pointercancel','lostpointercapture'])addEventListener(type,release);
 addEventListener('blur',()=>{points.clear();held=null;charge=0});
@@ -488,7 +685,7 @@ function frame(now){
   if(held&&!held.moved)charge=clamp((now-held.at-190)/1350);
  }
  zoom+=(aimZoom-zoom)*(1-Math.exp(-dt*10));
- renderer(view());frameCount++;
+ analyse();renderer(view());frameCount++;
  if(now-statsTime>=1000){
   fps=frameCount*1000/(now-statsTime);frameCount=0;statsTime=now;
   slow=fps<29?slow+1:0;fast=fps>55?fast+1:0;
